@@ -16,11 +16,13 @@ class DiscoverScreen extends StatelessWidget {
     required this.controller,
     required this.onOpenGuideCategory,
     required this.onOpenExamples,
+    required this.onOpenCameraPicker,
   });
 
   final CollectionController controller;
   final ValueChanged<GuideCategory?> onOpenGuideCategory;
   final VoidCallback onOpenExamples;
+  final VoidCallback onOpenCameraPicker;
 
   static String _categoryCountLabel(GuideCategory category) {
     final count = curatedGuides.where((g) => g.category == category).length;
@@ -57,7 +59,14 @@ class DiscoverScreen extends StatelessWidget {
                   Text('Colora'),
                 ],
               ),
-              actions: [ThemeModeButton(controller: controller)],
+              actions: [
+                IconButton(
+                  tooltip: 'Live color picker',
+                  onPressed: onOpenCameraPicker,
+                  icon: const Icon(Icons.colorize_outlined),
+                ),
+                ThemeModeButton(controller: controller),
+              ],
             ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
@@ -67,6 +76,8 @@ class DiscoverScreen extends StatelessWidget {
                     onExploreGuide: () => onOpenGuideCategory(null),
                     onOpenExamples: onOpenExamples,
                   ),
+                  const SizedBox(height: 16),
+                  _LiveCameraCard(onTap: onOpenCameraPicker),
                   const SizedBox(height: 16),
                   Card(
                     child: Padding(
@@ -381,6 +392,63 @@ class _HeroBanner extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LiveCameraCard extends StatelessWidget {
+  const _LiveCameraCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: scheme.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Icon(Icons.colorize_outlined, color: scheme.primary),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Live Color Camera',
+                      style: textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      'Point your camera to identify a color and its closest heritage pigment.',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right),
+            ],
+          ),
         ),
       ),
     );

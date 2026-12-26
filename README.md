@@ -13,6 +13,11 @@ Learning about art coloring can be difficult when reliable details are not easy 
   - Live **Heritage Progress** bar tracking explored guides and total saved items offline.
   - **Curated Pathways** (*Mineral Pigments*, *Painterly Mediums*, *Global Traditions*, *Care & Preservation*) with dynamic entry counts.
   - **Pigment Spotlight** card opening a detailed swatch profile directly.
+  - **Live Color Camera** entry point (also in the Discover app bar) for instant color identification.
+- **Live Camera Color Picker**
+  - Point the camera at any surface to identify its color instantly in real time; tap the preview to sample a specific spot or freeze a reading.
+  - Averages a small patch around the reticle from live YUV420 / BGRA camera frames and reports color name, hex, RGB, and closest curated heritage pigment by perceptual CIELAB ΔE.
+  - Copy HEX, view the matched pigment's full profile, or save it to the Collection; supports camera switching and graceful fallback when no camera is available.
 - **Art Coloring Guide (12 Curated Entries)**
   - Real-time search across titles, subtitles, origins, and glossary terms, plus category filter chips.
   - Rich reader view covering provenance metadata (origin, era, lightfastness), overview, *"Why It Matters"* heritage note, material composition, numbered technique steps, preservation checklist, and key glossary terms.
@@ -48,6 +53,7 @@ Learning about art coloring can be difficult when reliable details are not easy 
 | **Language** | Dart `3.14.4` |
 | **UI & Design System** | Material 3 (`material_ui: ^1.1.0`), custom warm parchment/obsidian themes |
 | **Local Persistence** | `shared_preferences: ^2.5.6` (JSON-encoded saved items, notes, explored guides, theme preference) |
+| **Live Camera** | `camera: ^0.12.2` (Android CameraX YUV420 + Web/iOS BGRA live frame sampling) |
 | **Visuals & Graphics** | Bundled JPEG heritage artwork (`assets/images/`) + custom `CustomPainter` studies |
 | **Testing & Quality** | `flutter_test`, `flutter_lints: ^6.0.0`, `flutter analyze` |
 | **Android Build** | Temurin OpenJDK `17.0.21.1+2`, Gradle `9.5`, Android SDK (`platforms/android-35`, `platforms/android-36`, `build-tools/36.0.0`), NDK `28.2.13676358`, CMake `3.22.1` |

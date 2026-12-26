@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/coloring_guide.dart';
 import '../services/collection_controller.dart';
+import 'camera_color_picker_screen.dart';
 import 'collection_screen.dart';
 import 'discover_screen.dart';
 import 'examples_screen.dart';
@@ -33,6 +34,14 @@ class _HomeShellState extends State<HomeShell> {
     });
   }
 
+  void _openCameraPicker() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => CameraColorPickerScreen(controller: widget.controller),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final screens = [
@@ -40,6 +49,7 @@ class _HomeShellState extends State<HomeShell> {
         controller: widget.controller,
         onOpenGuideCategory: _openGuideCategory,
         onOpenExamples: () => _openTab(2),
+        onOpenCameraPicker: _openCameraPicker,
       ),
       GuideScreen(
         controller: widget.controller,
