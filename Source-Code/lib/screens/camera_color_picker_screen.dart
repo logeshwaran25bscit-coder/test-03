@@ -10,6 +10,7 @@ import '../models/saved_item.dart';
 import '../services/camera_color_sampler.dart';
 import '../services/collection_controller.dart';
 import '../services/color_identification.dart';
+import '../widgets/gradient_button.dart';
 import '../widgets/pigment_detail_sheet.dart';
 
 class CameraColorPickerScreen extends StatefulWidget {
@@ -625,16 +626,10 @@ class _DetectionPanel extends StatelessWidget {
                 label: const Text('Copy HEX'),
               ),
               if (match != null)
-                OutlinedButton.icon(
+                GradientButton.icon(
                   onPressed: onSavePigment,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    side: BorderSide(color: Colors.white.withValues(alpha: 0.25)),
-                  ),
-                  icon: Icon(
-                    isSaved ? Icons.bookmark : Icons.bookmark_border,
-                  ),
-                  label: Text(isSaved ? 'Saved' : 'Save Pigment'),
+                  icon: isSaved ? Icons.bookmark : Icons.bookmark_border,
+                  label: isSaved ? 'Saved' : 'Save Pigment',
                 ),
             ],
           ),

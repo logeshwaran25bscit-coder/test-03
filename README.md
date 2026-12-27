@@ -30,7 +30,7 @@ Learning about art coloring can be difficult when reliable details are not easy 
   - Add, edit, or delete personal study notes for any saved guide, pigment, or example.
   - Persistent local storage across app restarts.
 - **Material 3 Theme & Bundled Heritage Art**
-  - Warm museum/atelier light and dark themes (System / Light / Dark switcher).
+  - Soft lavender / deep plum themes with purple primary, teal secondary, rounded 24px cards, smooth purple-to-teal gradient buttons, a clean navigation sidebar, smooth page transitions, modern readable typography, and minimal line icons (System / Light / Dark switcher).
   - 4 bundled high-resolution heritage illustrations (`assets/images/`) plus resolution-independent `CustomPainter` vector studies—zero runtime internet required.
 
 ---

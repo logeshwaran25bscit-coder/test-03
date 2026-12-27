@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/coloring_guide.dart';
 import '../models/saved_item.dart';
 import '../services/collection_controller.dart';
+import '../widgets/gradient_button.dart';
 import '../widgets/illustrative_art_painter.dart';
 import '../widgets/save_note_dialog.dart';
 import '../widgets/swatch_strip.dart';
@@ -361,16 +362,15 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
               child: Row(
                 children: [
                   Expanded(
-                    child: FilledButton.icon(
-                      onPressed: () => widget.controller.toggleSaved(
-                        SavedItemType.guide,
-                        guide.id,
-                      ),
-                      icon: Icon(
-                        isSaved ? Icons.bookmark : Icons.bookmark_border,
-                      ),
-                      label: Text(
-                        isSaved ? 'Saved to Collection' : 'Save Guide',
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: GradientButton.icon(
+                        onPressed: () => widget.controller.toggleSaved(
+                          SavedItemType.guide,
+                          guide.id,
+                        ),
+                        icon: isSaved ? Icons.bookmark : Icons.bookmark_border,
+                        label: isSaved ? 'Saved to Collection' : 'Save Guide',
                       ),
                     ),
                   ),

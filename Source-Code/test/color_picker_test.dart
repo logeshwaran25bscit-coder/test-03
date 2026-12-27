@@ -5,8 +5,10 @@ import 'package:colora/services/camera_color_sampler.dart';
 import 'package:colora/services/collection_controller.dart';
 import 'package:colora/services/color_identification.dart';
 import 'package:colora/services/storage_service.dart';
+import 'package:colora/theme/app_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 CameraImage _bgraImage(int width, int height, Color color) {
@@ -110,6 +112,26 @@ void main() {
     expect(sampled!.r * 255, greaterThan(240));
     expect(sampled.g * 255, lessThan(20));
     expect(sampled.b * 255, lessThan(20));
+  });
+
+  test('theme uses lavender, purple, teal, rounded cards and gradients', () {
+    final light = AppTheme.light();
+    expect(light.colorScheme.primary, AppTheme.purple);
+    expect(light.colorScheme.secondary, AppTheme.teal);
+    expect(light.scaffoldBackgroundColor, AppTheme.lavender);
+    expect(light.cardTheme.shape, isA<RoundedRectangleBorder>());
+    expect(
+      ((light.cardTheme.shape! as RoundedRectangleBorder).borderRadius
+              as BorderRadius)
+          .topLeft
+          .x,
+      greaterThanOrEqualTo(20),
+    );
+    expect(AppTheme.primaryGradient.colors, [AppTheme.purple, AppTheme.teal]);
+
+    final dark = AppTheme.dark();
+    expect(dark.scaffoldBackgroundColor, AppTheme.plumDark);
+    expect(dark.colorScheme.primary, isNot(AppTheme.purple));
   });
 
   testWidgets('Discover exposes the live color camera picker', (tester) async {

@@ -4,6 +4,7 @@ import '../data/pigments_data.dart';
 import '../models/pigment.dart';
 import '../models/saved_item.dart';
 import '../services/collection_controller.dart';
+import 'gradient_button.dart';
 import 'save_note_dialog.dart';
 
 Future<void> showPigmentDetailSheet(
@@ -174,16 +175,15 @@ Future<void> showPigmentDetailSheet(
                 Row(
                   children: [
                     Expanded(
-                      child: FilledButton.icon(
-                        onPressed: () => controller.toggleSaved(
-                          SavedItemType.pigment,
-                          pigment.id,
-                        ),
-                        icon: Icon(
-                          isSaved ? Icons.bookmark : Icons.bookmark_border,
-                        ),
-                        label: Text(
-                          isSaved ? 'Saved in Collection' : 'Save Pigment',
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: GradientButton.icon(
+                          onPressed: () => controller.toggleSaved(
+                            SavedItemType.pigment,
+                            pigment.id,
+                          ),
+                          icon: isSaved ? Icons.bookmark : Icons.bookmark_border,
+                          label: isSaved ? 'Saved in Collection' : 'Save Pigment',
                         ),
                       ),
                     ),

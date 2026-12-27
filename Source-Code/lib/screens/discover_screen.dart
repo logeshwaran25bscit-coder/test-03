@@ -5,6 +5,7 @@ import '../data/pigments_data.dart';
 import '../models/coloring_guide.dart';
 import '../models/saved_item.dart';
 import '../services/collection_controller.dart';
+import '../widgets/gradient_button.dart';
 import '../widgets/guide_card.dart';
 import '../widgets/pigment_detail_sheet.dart';
 import '../widgets/theme_mode_button.dart';
@@ -372,10 +373,10 @@ class _HeroBanner extends StatelessWidget {
                     spacing: 10,
                     runSpacing: 8,
                     children: [
-                      FilledButton.icon(
+                      GradientButton.icon(
                         onPressed: onExploreGuide,
-                        icon: const Icon(Icons.menu_book_outlined, size: 18),
-                        label: const Text('Start reading'),
+                        icon: Icons.menu_book_outlined,
+                        label: 'Start reading',
                       ),
                       FilledButton.tonalIcon(
                         onPressed: onOpenExamples,

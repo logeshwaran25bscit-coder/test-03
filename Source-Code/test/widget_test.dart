@@ -23,7 +23,7 @@ void main() {
 
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(NavigationRail),
         matching: find.text('Guide'),
       ),
     );
@@ -41,7 +41,7 @@ void main() {
 
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(NavigationRail),
         matching: find.text('Collection'),
       ),
     );
@@ -59,7 +59,7 @@ void main() {
 
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(NavigationRail),
         matching: find.text('Examples'),
       ),
     );

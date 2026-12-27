@@ -5,6 +5,7 @@ import '../data/guides_data.dart';
 import '../data/pigments_data.dart';
 import '../models/saved_item.dart';
 import '../services/collection_controller.dart';
+import '../widgets/gradient_button.dart';
 import '../widgets/pigment_detail_sheet.dart';
 import '../widgets/save_note_dialog.dart';
 import '../widgets/theme_mode_button.dart';
@@ -167,9 +168,10 @@ class _CollectionScreenState extends State<CollectionScreen> {
                           runSpacing: 8,
                           alignment: WrapAlignment.center,
                           children: [
-                            FilledButton(
+                            GradientButton(
                               onPressed: widget.onExploreGuides,
-                              child: const Text('Explore Guides'),
+                              label: 'Explore Guides',
+                              icon: Icons.menu_book_outlined,
                             ),
                             OutlinedButton(
                               onPressed: widget.onExploreExamples,

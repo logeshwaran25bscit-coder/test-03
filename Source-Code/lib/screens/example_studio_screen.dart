@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/coloring_example.dart';
 import '../models/saved_item.dart';
 import '../services/collection_controller.dart';
+import '../widgets/gradient_button.dart';
 import '../widgets/illustrative_art_painter.dart';
 import '../widgets/save_note_dialog.dart';
 
@@ -241,16 +242,15 @@ class _ExampleStudioScreenState extends State<ExampleStudioScreen> {
               child: Row(
                 children: [
                   Expanded(
-                    child: FilledButton.icon(
-                      onPressed: () => widget.controller.toggleSaved(
-                        SavedItemType.example,
-                        example.id,
-                      ),
-                      icon: Icon(
-                        isSaved ? Icons.bookmark : Icons.bookmark_border,
-                      ),
-                      label: Text(
-                        isSaved ? 'Saved in Collection' : 'Save Study',
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: GradientButton.icon(
+                        onPressed: () => widget.controller.toggleSaved(
+                          SavedItemType.example,
+                          example.id,
+                        ),
+                        icon: isSaved ? Icons.bookmark : Icons.bookmark_border,
+                        label: isSaved ? 'Saved in Collection' : 'Save Study',
                       ),
                     ),
                   ),
