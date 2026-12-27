@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/custom_gradient.dart';
 import '../models/saved_item.dart';
 import 'storage_service.dart';
 
@@ -9,23 +10,30 @@ class CollectionController extends ChangeNotifier {
   final StorageService _storage;
 
   final List<SavedItem> _savedItems = [];
+  final List<CustomGradient> _customGradients = [];
   final Set<String> _exploredGuideIds = {};
   ThemeMode _themeMode = ThemeMode.system;
   bool _isLoaded = false;
 
   List<SavedItem> get savedItems => List.unmodifiable(_savedItems);
+  List<CustomGradient> get customGradients =>
+      List.unmodifiable(_customGradients);
   Set<String> get exploredGuideIds => Set.unmodifiable(_exploredGuideIds);
   ThemeMode get themeMode => _themeMode;
   bool get isLoaded => _isLoaded;
 
   Future<void> load() async {
     final items = await _storage.loadSavedItems();
+    final gradients = await _storage.loadCustomGradients();
     final explored = await _storage.loadExploredGuides();
     final theme = await _storage.loadThemeMode();
 
     _savedItems
       ..clear()
       ..addAll(items);
+    _customGradients
+      ..clear()
+      ..addAll(gradients);
     _exploredGuideIds
       ..clear()
       ..addAll(explored);
@@ -122,5 +130,39 @@ class CollectionController extends ChangeNotifier {
       ThemeMode.dark => ThemeMode.system,
     };
     await setThemeMode(next);
+  }
+
+  Future<CustomGradient> saveGradient(CustomGradient gradient) async {
+    final id = gradient.id.isEmpty
+        ? 'gradient_${DateTime.now().microsecondsSinceEpoch}'
+        : gradient.id;
+    final entry = gradient.copyWith(
+      name: gradient.name.trim().isEmpty ? 'Custom Gradient' : gradient.name.trim(),
+    );
+    final stored = CustomGradient(
+      id: id,
+      name: entry.name,
+      colors: entry.colors,
+      angle: entry.angle,
+      kind: entry.kind,
+      createdAtIso: entry.createdAtIso.isEmpty
+          ? DateTime.now().toIso8601String()
+          : entry.createdAtIso,
+    );
+    final idx = _customGradients.indexWhere((e) => e.id == id);
+    if (idx >= 0) {
+      _customGradients[idx] = stored;
+    } else {
+      _customGradients.insert(0, stored);
+    }
+    notifyListeners();
+    await _storage.saveCustomGradients(_customGradients);
+    return stored;
+  }
+
+  Future<void> deleteGradient(String id) async {
+    _customGradients.removeWhere((e) => e.id == id);
+    notifyListeners();
+    await _storage.saveCustomGradients(_customGradients);
   }
 }

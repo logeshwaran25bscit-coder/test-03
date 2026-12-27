@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:camera/camera.dart';
@@ -11,8 +11,8 @@ import '../services/camera_color_sampler.dart';
 import '../services/collection_controller.dart';
 import '../services/color_identification.dart';
 import '../widgets/gradient_button.dart';
-import '../widgets/pigment_detail_sheet.dart';
 import '../widgets/voice_color_sheet.dart';
+import 'pigment_encyclopedia_screen.dart';
 
 class CameraColorPickerScreen extends StatefulWidget {
   const CameraColorPickerScreen({super.key, required this.controller});
@@ -64,7 +64,7 @@ class _CameraColorPickerScreenState extends State<CameraColorPickerScreen> {
       await _attachCamera(_cameras[_cameraIndex]);
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = 'Could not access the camera: $e');
+      setState(() => _error = 'Could not access the camera: ');
     }
   }
 
@@ -172,7 +172,19 @@ class _CameraColorPickerScreenState extends State<CameraColorPickerScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('Copied ${match.hexCode}')));
+    ).showSnackBar(SnackBar(content: Text('Copied ')));
+  }
+
+  void _openEncyclopedia(ColorMatch match) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PigmentEncyclopediaScreen(
+          pigment: match.pigment,
+          controller: widget.controller,
+          scannedColor: match.color,
+        ),
+      ),
+    );
   }
 
   @override
@@ -190,7 +202,7 @@ class _CameraColorPickerScreenState extends State<CameraColorPickerScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF0D0B0A),
         foregroundColor: Colors.white,
-        title: const Text('Live Color Picker'),
+        title: const Text('AI Color Scanner'),
         actions: [
           IconButton(
             tooltip: 'Ask about this color (voice)',
@@ -284,8 +296,8 @@ class _CameraColorPickerScreenState extends State<CameraColorPickerScreen> {
                           ),
                           child: Text(
                             _frozen
-                                ? 'Reading frozen'
-                                : 'Point at a color • Tap to sample',
+                                ? 'Reading frozen • tap Encyclopedia for full story'
+                                : 'Point at a color • tap to sample • explore its story',
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 12,
@@ -322,26 +334,24 @@ class _CameraColorPickerScreenState extends State<CameraColorPickerScreen> {
                               : () => _copyHex(_match!),
                           onPigmentDetails: _match == null
                               ? null
-                              : () => showPigmentDetailSheet(
-                                  context,
-                                  pigment: _match!.pigment,
-                                  controller: widget.controller,
-                                ),
+                              : () => _openEncyclopedia(_match!),
                           onSavePigment: _match == null
                               ? null
                               : () async {
+                                  final messenger = ScaffoldMessenger.of(context);
+                                  final name = _match!.pigment.name;
                                   final saved = await widget.controller
                                       .toggleSaved(
                                         SavedItemType.pigment,
                                         _match!.pigment.id,
                                       );
-                                  if (!context.mounted) return;
-                                  ScaffoldMessenger.of(context).showSnackBar(
+                                  if (!mounted) return;
+                                  messenger.showSnackBar(
                                     SnackBar(
                                       content: Text(
                                         saved
-                                            ? 'Saved ${_match!.pigment.name} to Collection'
-                                            : 'Removed ${_match!.pigment.name} from Collection',
+                                            ? 'Saved $name to Collection'
+                                            : 'Removed $name from Collection',
                                       ),
                                     ),
                                   );
@@ -402,16 +412,13 @@ class _ReticlePainter extends CustomPainter {
       ..color = Colors.white.withValues(alpha: 0.9)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
-
     final radius = 34.0;
     canvas.drawCircle(center, radius, ringPaint);
-
     final swatchPaint = Paint()
       ..color = accent
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3;
     canvas.drawCircle(center, radius + 4, swatchPaint);
-
     final tickPaint = Paint()
       ..color = Colors.white.withValues(alpha: 0.9)
       ..strokeWidth = 2
@@ -425,13 +432,12 @@ class _ReticlePainter extends CustomPainter {
         tickPaint,
       );
     }
-
-    final dotPaint = Paint()..color = accent;
-    canvas.drawCircle(center, 4, dotPaint);
-
+    canvas.drawCircle(center, 4, Paint()..color = accent);
     if (frozen) {
-      final veil = Paint()..color = Colors.black.withValues(alpha: 0.12);
-      canvas.drawRect(Offset.zero & size, veil);
+      canvas.drawRect(
+        Offset.zero & size,
+        Paint()..color = Colors.black.withValues(alpha: 0.12),
+      );
     }
   }
 
@@ -469,17 +475,13 @@ class _DetectionPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final color = match?.color ?? const Color(0xFF2A2420);
-
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       decoration: BoxDecoration(
         color: const Color(0xFF1F1B18).withValues(alpha: 0.94),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         border: Border(
-          top: BorderSide(
-            color: Colors.white.withValues(alpha: 0.12),
-            width: 1,
-          ),
+          top: BorderSide(color: Colors.white.withValues(alpha: 0.12), width: 1),
         ),
       ),
       child: Column(
@@ -494,10 +496,7 @@ class _DetectionPanel extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: color,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.25),
-                    width: 1.5,
-                  ),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.25), width: 1.5),
                 ),
               ),
               const SizedBox(width: 14),
@@ -507,34 +506,21 @@ class _DetectionPanel extends StatelessWidget {
                   children: [
                     Text(
                       match?.name ?? 'Detecting color…',
-                      style: textTheme.titleLarge?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: textTheme.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 2),
                     if (match != null) ...[
                       Text(
-                        '${match!.hexCode}  •  ${match!.rgbLabel}',
-                        style: textTheme.labelMedium?.copyWith(
-                          color: const Color(0xFFE8A98C),
-                          fontWeight: FontWeight.w600,
-                        ),
+                        '  •  ',
+                        style: textTheme.labelMedium?.copyWith(color: const Color(0xFFE8A98C), fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        '${match!.matchLabel}  •  ΔE ${match!.deltaE.toStringAsFixed(1)}',
-                        style: textTheme.labelSmall?.copyWith(
-                          color: Colors.white70,
-                        ),
+                        'Tap "Open Encyclopedia" for history, meaning & uses',
+                        style: textTheme.labelSmall?.copyWith(color: Colors.white70),
                       ),
                     ] else
-                      Text(
-                        'Aim the reticle at any surface',
-                        style: textTheme.bodySmall?.copyWith(
-                          color: Colors.white70,
-                        ),
-                      ),
+                      Text('Aim the reticle at any surface', style: textTheme.bodySmall?.copyWith(color: Colors.white70)),
                   ],
                 ),
               ),
@@ -556,9 +542,7 @@ class _DetectionPanel extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: match!.pigment.color,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.2),
-                      ),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -567,34 +551,25 @@ class _DetectionPanel extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Heritage Match',
-                          style: textTheme.labelSmall?.copyWith(
-                            color: Colors.white60,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.6,
-                          ),
+                          'Encyclopedia Match',
+                          style: textTheme.labelSmall?.copyWith(color: Colors.white60, fontWeight: FontWeight.w700, letterSpacing: 0.6),
                         ),
                         Text(
                           match!.pigment.name,
-                          style: textTheme.titleSmall?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: textTheme.titleSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
                         ),
                         Text(
-                          '${match!.pigment.historicalName} • ${match!.pigment.hexCode}',
+                          match!.pigment.meaning,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: textTheme.labelSmall?.copyWith(
-                            color: Colors.white70,
-                          ),
+                          style: textTheme.labelSmall?.copyWith(color: Colors.white70),
                         ),
                       ],
                     ),
                   ),
-                  TextButton(
+                  FilledButton.tonal(
                     onPressed: onPigmentDetails,
-                    child: const Text('Details'),
+                    child: const Text('Open Encyclopedia'),
                   ),
                 ],
               ),
@@ -619,9 +594,7 @@ class _DetectionPanel extends StatelessWidget {
                   onPressed: onResetPoint,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.white,
-                    side: BorderSide(
-                      color: Colors.white.withValues(alpha: 0.25),
-                    ),
+                    side: BorderSide(color: Colors.white.withValues(alpha: 0.25)),
                   ),
                   icon: const Icon(Icons.center_focus_strong),
                   label: const Text('Center'),
@@ -676,9 +649,7 @@ class _ErrorView extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Colors.white70,
-                  ),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.white70),
             ),
             const SizedBox(height: 20),
             FilledButton.icon(

@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/custom_gradient.dart';
 import '../models/saved_item.dart';
 
 class StorageService {
   static const String _savedItemsKey = 'colora_saved_items_v1';
   static const String _exploredGuidesKey = 'colora_explored_guides_v1';
   static const String _themeModeKey = 'colora_theme_mode_v1';
+  static const String _customGradientsKey = 'colora_custom_gradients_v1';
 
   Future<List<SavedItem>> loadSavedItems() async {
     final prefs = await SharedPreferences.getInstance();
@@ -61,5 +63,27 @@ class StorageService {
       ThemeMode.system => 'system',
     };
     await prefs.setString(_themeModeKey, value);
+  }
+
+  Future<List<CustomGradient>> loadCustomGradients() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_customGradientsKey);
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final decoded = jsonDecode(raw) as List<dynamic>;
+      return decoded
+          .whereType<Map<String, dynamic>>()
+          .map(CustomGradient.fromJson)
+          .where((g) => g.id.isNotEmpty)
+          .toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> saveCustomGradients(List<CustomGradient> gradients) async {
+    final prefs = await SharedPreferences.getInstance();
+    final encoded = jsonEncode(gradients.map((e) => e.toJson()).toList());
+    await prefs.setString(_customGradientsKey, encoded);
   }
 }

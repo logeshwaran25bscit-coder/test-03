@@ -6,8 +6,10 @@ import '../theme/app_theme.dart';
 import '../widgets/theme_mode_button.dart';
 import 'camera_color_picker_screen.dart';
 import 'collection_screen.dart';
+import 'color_of_the_day_screen.dart';
 import 'discover_screen.dart';
-import 'examples_screen.dart';
+import 'encyclopedia_screen.dart';
+import 'gradient_studio_screen.dart';
 import 'guide_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -26,7 +28,7 @@ class _HomeShellState extends State<HomeShell> {
   void _openGuideCategory(GuideCategory? category) {
     setState(() {
       _pendingCategory = category;
-      _selectedIndex = 1;
+      _selectedIndex = 3;
     });
   }
 
@@ -48,10 +50,17 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final screens = [
+      EncyclopediaScreen(
+        controller: widget.controller,
+        onOpenCameraPicker: _openCameraPicker,
+        onOpenGradientStudio: () => _openTab(5),
+        onOpenColorOfTheDay: () => _openTab(1),
+      ),
+      ColorOfTheDayScreen(controller: widget.controller),
       DiscoverScreen(
         controller: widget.controller,
         onOpenGuideCategory: _openGuideCategory,
-        onOpenExamples: () => _openTab(2),
+        onOpenExamples: () => _openTab(4),
         onOpenCameraPicker: _openCameraPicker,
       ),
       GuideScreen(
@@ -59,12 +68,13 @@ class _HomeShellState extends State<HomeShell> {
         initialCategory: _pendingCategory,
         onCategoryConsumed: () => _pendingCategory = null,
       ),
-      ExamplesScreen(controller: widget.controller),
       CollectionScreen(
         controller: widget.controller,
-        onExploreGuides: () => _openTab(1),
-        onExploreExamples: () => _openTab(2),
+        onExploreGuides: () => _openTab(3),
+        onExploreExamples: _openCameraPicker,
+        onOpenGradientStudio: () => _openTab(5),
       ),
+      GradientStudioScreen(controller: widget.controller),
     ];
 
     return LayoutBuilder(
@@ -143,6 +153,16 @@ class _HomeShellState extends State<HomeShell> {
                           ),
                     destinations: const [
                       NavigationRailDestination(
+                        icon: Icon(Icons.public_outlined),
+                        selectedIcon: Icon(Icons.public),
+                        label: Text('Encyclopedia'),
+                      ),
+                      NavigationRailDestination(
+                        icon: Icon(Icons.today_outlined),
+                        selectedIcon: Icon(Icons.today),
+                        label: Text('Today'),
+                      ),
+                      NavigationRailDestination(
                         icon: Icon(Icons.explore_outlined),
                         selectedIcon: Icon(Icons.explore_outlined),
                         label: Text('Discover'),
@@ -150,17 +170,17 @@ class _HomeShellState extends State<HomeShell> {
                       NavigationRailDestination(
                         icon: Icon(Icons.menu_book_outlined),
                         selectedIcon: Icon(Icons.menu_book_outlined),
-                        label: Text('Guide'),
-                      ),
-                      NavigationRailDestination(
-                        icon: Icon(Icons.palette_outlined),
-                        selectedIcon: Icon(Icons.palette_outlined),
-                        label: Text('Examples'),
+                        label: Text('Guides'),
                       ),
                       NavigationRailDestination(
                         icon: Icon(Icons.bookmarks_outlined),
                         selectedIcon: Icon(Icons.bookmarks_outlined),
                         label: Text('Collection'),
+                      ),
+                      NavigationRailDestination(
+                        icon: Icon(Icons.color_lens_outlined),
+                        selectedIcon: Icon(Icons.color_lens),
+                        label: Text('Gradients'),
                       ),
                     ],
                   ),

@@ -134,7 +134,7 @@ void main() {
     expect(dark.colorScheme.primary, isNot(AppTheme.purple));
   });
 
-  testWidgets('Discover exposes the live color camera picker', (tester) async {
+  testWidgets('Encyclopedia and Discover expose the AI color scanner', (tester) async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           const MethodChannel('plugins.flutter.io/camera'),
@@ -147,12 +147,13 @@ void main() {
     await tester.pumpWidget(ColoraApp(controller: controller));
     await tester.pumpAndSettle();
 
-    expect(find.text('Live Color Camera'), findsOneWidget);
+    expect(find.text('World Color Encyclopedia'), findsOneWidget);
+    expect(find.text('Scan a Color'), findsOneWidget);
 
-    await tester.tap(find.text('Live Color Camera'));
+    await tester.tap(find.text('Scan a Color').first);
     await tester.pumpAndSettle();
 
-    expect(find.text('Live Color Picker'), findsOneWidget);
+    expect(find.text('AI Color Scanner'), findsOneWidget);
     expect(find.text('Camera unavailable'), findsOneWidget);
     expect(find.text('Try again'), findsOneWidget);
   });

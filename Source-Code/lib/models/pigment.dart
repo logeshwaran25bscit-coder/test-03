@@ -14,6 +14,9 @@ class Pigment {
     required this.description,
     required this.handlingNote,
     required this.pairingIds,
+    required this.meaning,
+    required this.culturalSignificance,
+    required this.artisticUses,
   });
 
   final String id;
@@ -28,6 +31,9 @@ class Pigment {
   final String description;
   final String handlingNote;
   final List<String> pairingIds;
+  final String meaning;
+  final String culturalSignificance;
+  final List<String> artisticUses;
 
   String get hexCode {
     final argb = color.toARGB32();

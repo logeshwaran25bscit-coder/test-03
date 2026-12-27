@@ -3,9 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../data/examples_data.dart';
 import '../data/guides_data.dart';
 import '../data/pigments_data.dart';
+import '../models/custom_gradient.dart';
 import '../models/saved_item.dart';
 import '../services/collection_controller.dart';
 import '../widgets/gradient_button.dart';
+import '../widgets/gradient_export_sheet.dart';
 import '../widgets/pigment_detail_sheet.dart';
 import '../widgets/save_note_dialog.dart';
 import '../widgets/theme_mode_button.dart';
@@ -18,11 +20,13 @@ class CollectionScreen extends StatefulWidget {
     required this.controller,
     required this.onExploreGuides,
     required this.onExploreExamples,
+    required this.onOpenGradientStudio,
   });
 
   final CollectionController controller;
   final VoidCallback onExploreGuides;
   final VoidCallback onExploreExamples;
+  final VoidCallback onOpenGradientStudio;
 
   @override
   State<CollectionScreen> createState() => _CollectionScreenState();
@@ -93,6 +97,11 @@ class _CollectionScreenState extends State<CollectionScreen> {
                                   label: 'Examples',
                                   color: scheme.tertiary,
                                 ),
+                                _StatTile(
+                                  count: widget.controller.customGradients.length,
+                                  label: 'Gradients',
+                                  color: scheme.primary.withValues(alpha: 0.7),
+                                ),
                               ],
                             ),
                           ],
@@ -124,12 +133,59 @@ class _CollectionScreenState extends State<CollectionScreen> {
                             const SizedBox(width: 8),
                           ],
                         ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  'Custom Gradients',
+                                  style: textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                              TextButton.icon(
+                                onPressed: widget.onOpenGradientStudio,
+                                icon: const Icon(Icons.add, size: 18),
+                                label: const Text('Create'),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          if (widget.controller.customGradients.isEmpty)
+                            Text(
+                              'Build and save your own painting, design, or artwork gradients in the Gradient Studio.',
+                              style: textTheme.bodySmall?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                                height: 1.4,
+                              ),
+                            )
+                          else
+                            for (final gradient
+                                in widget.controller.customGradients) ...[
+                              _GradientRow(
+                                gradient: gradient,
+                                controller: widget.controller,
+                                onOpenStudio: widget.onOpenGradientStudio,
+                              ),
+                              const SizedBox(height: 8),
+                            ],
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
+          ),
             if (visibleItems.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,
@@ -384,6 +440,86 @@ class _SavedItemCard extends StatelessWidget {
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GradientRow extends StatelessWidget {
+  const _GradientRow({
+    required this.gradient,
+    required this.controller,
+    required this.onOpenStudio,
+  });
+
+  final CustomGradient gradient;
+  final CollectionController controller;
+  final VoidCallback onOpenStudio;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: onOpenStudio,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: scheme.outlineVariant),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                gradient: gradient.toFlutterGradient(),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: scheme.outlineVariant),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    gradient.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    gradient.cssStops,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              tooltip: 'Export gradient',
+              icon: const Icon(Icons.ios_share_outlined, size: 20),
+              onPressed: () => showGradientExportSheet(
+                context,
+                gradient: gradient,
+              ),
+            ),
+            IconButton(
+              tooltip: 'Delete gradient',
+              icon: const Icon(Icons.delete_outline, size: 20),
+              onPressed: () => controller.deleteGradient(gradient.id),
+            ),
+          ],
         ),
       ),
     );

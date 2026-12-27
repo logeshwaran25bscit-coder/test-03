@@ -1,7 +1,10 @@
 import 'package:colora/main.dart';
+import 'package:colora/data/pigments_data.dart';
 import 'package:colora/models/saved_item.dart';
+import 'package:colora/screens/pigment_encyclopedia_screen.dart';
 import 'package:colora/services/collection_controller.dart';
 import 'package:colora/services/storage_service.dart';
+import 'package:colora/theme/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,13 +21,26 @@ void main() {
     await tester.pumpWidget(ColoraApp(controller: controller));
     await tester.pumpAndSettle();
 
-    expect(find.text('Colora'), findsOneWidget);
-    expect(find.text('Heritage Progress'), findsOneWidget);
+    expect(find.text('World Color Encyclopedia'), findsOneWidget);
+    expect(find.text('Scan a Color'), findsOneWidget);
+    expect(find.text('Color of the Day'), findsOneWidget);
+
+    await tester.tap(find.text('Color of the Day'));
+    await tester.pumpAndSettle();
+    expect(find.text('Full Encyclopedia Entry'), findsOneWidget);
 
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationRail),
-        matching: find.text('Guide'),
+        matching: find.text('Encyclopedia'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationRail),
+        matching: find.text('Guides'),
       ),
     );
     await tester.pumpAndSettle();
@@ -50,28 +66,23 @@ void main() {
     expect(find.text('Buon Fresco True Plaster'), findsOneWidget);
   });
 
-  testWidgets('opens Examples gallery and interactive studio', (tester) async {
+  testWidgets('opens encyclopedia entry from the main feature', (tester) async {
     final controller = CollectionController(StorageService());
     await controller.load();
 
-    await tester.pumpWidget(ColoraApp(controller: controller));
-    await tester.pumpAndSettle();
-
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationRail),
-        matching: find.text('Examples'),
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: PigmentEncyclopediaScreen(
+          pigment: curatedPigments.first,
+          controller: controller,
+        ),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Examples & Pigments'), findsOneWidget);
-    expect(find.text('Buon Fresco Archway Study'), findsOneWidget);
-
-    await tester.tap(find.text('Buon Fresco Archway Study'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Interactive Layer Breakdown'), findsOneWidget);
+    expect(find.text('Color Encyclopedia'), findsOneWidget);
+    expect(find.text(curatedPigments.first.name), findsWidgets);
   });
 
   test('collection controller persists saved notes and theme mode', () async {
