@@ -12,6 +12,7 @@ import '../services/collection_controller.dart';
 import '../services/color_identification.dart';
 import '../widgets/gradient_button.dart';
 import '../widgets/pigment_detail_sheet.dart';
+import '../widgets/voice_color_sheet.dart';
 
 class CameraColorPickerScreen extends StatefulWidget {
   const CameraColorPickerScreen({super.key, required this.controller});
@@ -191,6 +192,15 @@ class _CameraColorPickerScreenState extends State<CameraColorPickerScreen> {
         foregroundColor: Colors.white,
         title: const Text('Live Color Picker'),
         actions: [
+          IconButton(
+            tooltip: 'Ask about this color (voice)',
+            onPressed: () => VoiceColorSheet.show(
+              context,
+              currentColor: _match?.color,
+              currentMatch: _match,
+            ),
+            icon: const Icon(Icons.mic_none_outlined),
+          ),
           if (_cameras.length > 1)
             IconButton(
               tooltip: 'Switch camera',

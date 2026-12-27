@@ -9,6 +9,7 @@ import '../widgets/gradient_button.dart';
 import '../widgets/guide_card.dart';
 import '../widgets/pigment_detail_sheet.dart';
 import '../widgets/theme_mode_button.dart';
+import '../widgets/voice_color_sheet.dart';
 import 'guide_detail_screen.dart';
 
 class DiscoverScreen extends StatelessWidget {
@@ -61,6 +62,11 @@ class DiscoverScreen extends StatelessWidget {
                 ],
               ),
               actions: [
+                IconButton(
+                  tooltip: 'Ask about a color (voice)',
+                  onPressed: () => VoiceColorSheet.show(context),
+                  icon: const Icon(Icons.mic_none_outlined),
+                ),
                 IconButton(
                   tooltip: 'Live color picker',
                   onPressed: onOpenCameraPicker,

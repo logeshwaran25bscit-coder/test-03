@@ -18,6 +18,9 @@ Learning about art coloring can be difficult when reliable details are not easy 
   - Point the camera at any surface to identify its color instantly in real time; tap the preview to sample a specific spot or freeze a reading.
   - Averages a small patch around the reticle from live YUV420 / BGRA camera frames and reports color name, hex, RGB, and closest curated heritage pigment by perceptual CIELAB ΔE.
   - Copy HEX, view the matched pigment's full profile, or save it to the Collection; supports camera switching and graceful fallback when no camera is available.
+- **Voice Color Assistant**
+  - Mic button (Discover & Live Camera) lets users ask about any color by voice or text.
+  - Answers spoken aloud + on-screen with color name/hex and closest heritage pigment; understands pigment names, color names, hex codes, and “what is this color?” for the live camera reading.
 - **Art Coloring Guide (12 Curated Entries)**
   - Real-time search across titles, subtitles, origins, and glossary terms, plus category filter chips.
   - Rich reader view covering provenance metadata (origin, era, lightfastness), overview, *"Why It Matters"* heritage note, material composition, numbered technique steps, preservation checklist, and key glossary terms.
