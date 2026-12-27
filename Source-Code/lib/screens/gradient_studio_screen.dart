@@ -55,6 +55,42 @@ class _GradientStudioScreenState extends State<GradientStudioScreen> {
       angle: 45,
     ),
     CustomGradient(
+      id: 'preset_imperial',
+      name: 'Imperial Plum',
+      colors: [Color(0xFF6B2D5C), Color(0xFFD89B34), Color(0xFFF6F4EE)],
+      angle: 140,
+    ),
+    CustomGradient(
+      id: 'preset_cobalt_sun',
+      name: 'Cobalt Sun',
+      colors: [Color(0xFF173F6B), Color(0xFF2E5894), Color(0xFFF0B429)],
+      angle: 125,
+    ),
+    CustomGradient(
+      id: 'preset_patina',
+      name: 'Verdigris Patina',
+      colors: [Color(0xFF4A9B8E), Color(0xFF267A5E), Color(0xFF5A3E2B)],
+      angle: 110,
+    ),
+    CustomGradient(
+      id: 'preset_saffron_dusk',
+      name: 'Saffron Dusk',
+      colors: [Color(0xFFE5A41A), Color(0xFF9E2A3B), Color(0xFF2B2926)],
+      angle: 150,
+    ),
+    CustomGradient(
+      id: 'preset_chalk_sky',
+      name: 'Chalk & Sky',
+      colors: [Color(0xFFF6F4EE), Color(0xFF2C5F8A), Color(0xFFEBE4D8)],
+      angle: 75,
+    ),
+    CustomGradient(
+      id: 'preset_madder_moss',
+      name: 'Madder & Moss',
+      colors: [Color(0xFF9E2A3B), Color(0xFF267A5E), Color(0xFFB9884B)],
+      angle: 135,
+    ),
+    CustomGradient(
       id: 'preset_colora',
       name: 'Colora Signature',
       colors: [AppTheme.purple, AppTheme.teal],

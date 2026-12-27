@@ -23,6 +23,18 @@ void main() {
     expect(first.pigment.id, again.pigment.id);
     expect(next.pigment.id, isNot(first.pigment.id));
     expect(first.facts, isNotEmpty);
+    expect(curatedPigments.length, 24);
+
+    for (var offset = 1; offset < curatedPigments.length; offset++) {
+      expect(
+        colorOfTheDayFor(day.add(Duration(days: offset))).pigment.id,
+        isNot(first.pigment.id),
+      );
+    }
+    expect(
+      colorOfTheDayFor(day.add(Duration(days: curatedPigments.length))).pigment.id,
+      first.pigment.id,
+    );
 
     for (final pigment in curatedPigments) {
       expect(pigmentInterestingFacts[pigment.id], isNotNull);

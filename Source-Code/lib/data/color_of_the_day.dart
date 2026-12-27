@@ -74,6 +74,66 @@ const Map<String, List<String>> pigmentInterestingFacts = {
     'Historic lead white could darken when exposed to airborne sulfur, so modern heritage studios favor chalk and shell whites.',
     'White mineral grounds shaped how artists judged every hue layered above them, from Venetian fresco to paper albums.',
   ],
+  'tyrian_purple': [
+    'It took roughly 250,000 murex sea snails to yield a single gram of pure Tyrian dye, making it worth more than silver.',
+    'The dye starts as a pale yellow-green slime and turns deep imperial purple only after hours in direct sunlight.',
+    'Roman law restricted its use to the highest ranks, and the phrase "born to the purple" still denotes royal privilege.',
+  ],
+  'azurite': [
+    'Coarsely ground azurite crystals glitter like tiny sapphires, while finely levigated powder turns into a soft, pale sky blue.',
+    'Medieval painters often chose azurite for large blue areas and reserved costlier ultramarine for the most sacred details.',
+    'In oil paint, very fine azurite can slowly react with acids and drift toward green, so conservators watch it closely.',
+  ],
+  'verdigris': [
+    'Artists made verdigris by hanging copper plates above barrels of fermenting grape vinegar and scraping off the blue-green crust.',
+    'Its vivid transparency dazzled Renaissance illuminators, yet the same copper salts could corrode paper and plaster over time.',
+    'The green patina on ancient bronze statues is nature\'s own verdigris, formed over centuries of exposure to air and moisture.',
+  ],
+  'cobalt_blue': [
+    'Discovered in 1802 by French chemist Louis Jacques Thénard, it was the first genuinely new blue invented in centuries.',
+    'Cobalt blue is chemically inert and completely lightfast, which is why it survived the Industrial Revolution unchanged.',
+    'Impressionists and ceramicists alike embraced its clean, steady hue as a dependable substitute for older mineral blues.',
+  ],
+  'prussian_blue': [
+    'Prussian blue was discovered by accident in Berlin around 1706 when iron salts met an alkali contaminated with cyanide compounds.',
+    'It was the first modern synthetic pigment and was cheap enough to bring deep blue to prints, wallpapers, and everyday objects.',
+    'Claude Monet returned to Prussian blue again and again in his Water Lilies to paint reflections that seem to shift with the light.',
+  ],
+  'viridian': [
+    'Viridian was developed in 1859 as a safe, permanent alternative to emerald green, which contained dangerous arsenic.',
+    'Its extraordinary transparency lets painters glaze luminous foliage over warm underlayers without turning muddy.',
+    'The name comes from the Latin viridis, meaning green and flourishing, a fitting tribute to its fresh, glassy hue.',
+  ],
+  'cadmium_yellow': [
+    'Cadmium yellow gave Van Gogh the blazing sunflower yellows that had been impossible with fugitive organic yellows.',
+    'Modern encapsulated cadmium pigments lock the sulfide inside an inert shell so the color resists fading and oxidation.',
+    'Because it is opaque and powerful, a tiny touch can brighten an entire mixture of blues or earths.',
+  ],
+  'kermes_crimson': [
+    'Kermes crimson came from tiny scale insects harvested from oak branches, with hundreds of insects needed for a single gram of dye.',
+    'Before cochineal arrived from the Americas, kermes was the premier crimson of cardinals, kings, and illuminated manuscripts.',
+    'The English word "crimson" and the Italian "cremisi" both trace back through Arabic to the name of this insect dye.',
+  ],
+  'saffron': [
+    'Each saffron crocus yields only three crimson stigmas, and roughly 150,000 flowers must be picked by hand for one kilogram.',
+    'Saffron colored sacred robes and Persian manuscript halos, but it fades so readily that conservators rarely find it intact.',
+    'Its golden hue travels from Kashmir and Iran to La Mancha, linking cuisine, ritual, and manuscript art along trade routes.',
+  ],
+  'sepia': [
+    'Sepia ink came from the ink sacs of cuttlefish, giving Renaissance draftsmen a warm brown wash that felt softer than black ink.',
+    'Early photographers toned prints in sepia to improve permanence and give portraits a gentle, nostalgic warmth.',
+    'The word sepia is still used today as both a pigment name and a color description for aged brown monochrome images.',
+  ],
+  'bone_black': [
+    'Bone black is made by heating bones in a sealed kiln until they carbonize, then grinding the charred residue into a velvety pigment.',
+    'Thinned in oil or water, its carbon particles carry a subtle cool blue undertone distinct from warm lamp black.',
+    'It has anchored underdrawings from prehistoric cave outlines to Baroque chiaroscuro because it is permanent and never fades.',
+  ],
+  'titanium_white': [
+    'Titanium dioxide has the highest opacity of any white pigment, hiding what lies beneath it in a single confident stroke.',
+    'Introduced commercially in the 1920s, it replaced toxic lead white and let modern painters work with brighter, cleaner grounds.',
+    'Its brilliance is so strong that even a small amount can lift a dark mixture, which is why artists add it drop by drop.',
+  ],
 };
 
 int dayIndexForDate(DateTime date) {
