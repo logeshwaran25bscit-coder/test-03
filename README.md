@@ -8,6 +8,10 @@ Learning about art coloring can be difficult when reliable details are not easy 
 
 ## App Features
 
+- **Local Login & Registration**
+  - Dedicated **Login** and **Registration** pages shown on app start, with a "Continue as guest" option.
+  - Accounts and sessions persist offline via `shared_preferences`; passwords are salted and hashed with SHA-256 (never stored as plain text).
+  - **Account & Login Details** page accessible from the sidebar avatar lets users view their login email, update name or password, and sign out.
 - **Discover Home**
   - Editorial heritage hero banner with quick entry points to guides and examples.
   - Live **Heritage Progress** bar tracking explored guides and total saved items offline.

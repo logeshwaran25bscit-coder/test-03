@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/coloring_guide.dart';
+import '../services/auth_controller.dart';
 import '../services/collection_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/theme_mode_button.dart';
+import 'account_screen.dart';
 import 'camera_color_picker_screen.dart';
 import 'collection_screen.dart';
 import 'color_of_the_day_screen.dart';
@@ -13,9 +15,14 @@ import 'gradient_studio_screen.dart';
 import 'guide_screen.dart';
 
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.controller});
+  const HomeShell({
+    super.key,
+    required this.controller,
+    required this.authController,
+  });
 
   final CollectionController controller;
+  final AuthController authController;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -43,6 +50,105 @@ class _HomeShellState extends State<HomeShell> {
       MaterialPageRoute<void>(
         builder: (_) => CameraColorPickerScreen(controller: widget.controller),
       ),
+    );
+  }
+
+  void _openAccount() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => AccountScreen(
+          authController: widget.authController,
+          collectionController: widget.controller,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAccountEntry(bool extended) {
+    return ListenableBuilder(
+      listenable: widget.authController,
+      builder: (context, _) {
+        final scheme = Theme.of(context).colorScheme;
+        final avatar = Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(
+            gradient: AppTheme.primaryGradient,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            widget.authController.avatarInitials,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
+              fontSize: 12,
+            ),
+          ),
+        );
+
+        if (!extended) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Tooltip(
+              message: 'Account & login details',
+              child: InkWell(
+                onTap: _openAccount,
+                borderRadius: BorderRadius.circular(12),
+                child: Padding(
+                  padding: const EdgeInsets.all(2),
+                  child: avatar,
+                ),
+              ),
+            ),
+          );
+        }
+
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: _openAccount,
+              borderRadius: BorderRadius.circular(14),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(
+                  children: [
+                    avatar,
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            widget.authController.displayName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: scheme.onSurface,
+                            ),
+                          ),
+                          Text(
+                            'Account',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -137,19 +243,34 @@ class _HomeShellState extends State<HomeShell> {
                       ),
                     ),
                     trailing: extended
-                        ? Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: Row(
-                              children: [
-                                const SizedBox(width: 12),
-                                ThemeModeButton(controller: widget.controller),
-                                const Text('Theme'),
-                              ],
-                            ),
+                        ? Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildAccountEntry(extended),
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: Row(
+                                  children: [
+                                    const SizedBox(width: 12),
+                                    ThemeModeButton(
+                                        controller: widget.controller),
+                                    const Text('Theme'),
+                                  ],
+                                ),
+                              ),
+                            ],
                           )
-                        : Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: ThemeModeButton(controller: widget.controller),
+                        : Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _buildAccountEntry(extended),
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: ThemeModeButton(
+                                    controller: widget.controller),
+                              ),
+                            ],
                           ),
                     destinations: const [
                       NavigationRailDestination(

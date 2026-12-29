@@ -1,6 +1,7 @@
 import 'package:camera/camera.dart';
 import 'package:camera_platform_interface/camera_platform_interface.dart';
 import 'package:colora/main.dart';
+import 'package:colora/services/auth_controller.dart';
 import 'package:colora/services/camera_color_sampler.dart';
 import 'package:colora/services/collection_controller.dart';
 import 'package:colora/services/color_identification.dart';
@@ -143,8 +144,13 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final controller = CollectionController(StorageService());
     await controller.load();
+    final authController = AuthController(StorageService());
+    await authController.load();
+    await authController.continueAsGuest();
 
-    await tester.pumpWidget(ColoraApp(controller: controller));
+    await tester.pumpWidget(
+      ColoraApp(controller: controller, authController: authController),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('World Color Encyclopedia'), findsOneWidget);

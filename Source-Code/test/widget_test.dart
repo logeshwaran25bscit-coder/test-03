@@ -2,6 +2,7 @@ import 'package:colora/main.dart';
 import 'package:colora/data/pigments_data.dart';
 import 'package:colora/models/saved_item.dart';
 import 'package:colora/screens/pigment_encyclopedia_screen.dart';
+import 'package:colora/services/auth_controller.dart';
 import 'package:colora/services/collection_controller.dart';
 import 'package:colora/services/storage_service.dart';
 import 'package:colora/theme/app_theme.dart';
@@ -17,8 +18,13 @@ void main() {
   testWidgets('navigates across Colora tabs and saves a guide', (tester) async {
     final controller = CollectionController(StorageService());
     await controller.load();
+    final authController = AuthController(StorageService());
+    await authController.load();
+    await authController.continueAsGuest();
 
-    await tester.pumpWidget(ColoraApp(controller: controller));
+    await tester.pumpWidget(
+      ColoraApp(controller: controller, authController: authController),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('World Color Encyclopedia'), findsOneWidget);
