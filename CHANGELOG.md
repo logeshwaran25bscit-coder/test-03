@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a5b61d9] - 2026-12-29 12:12:36 IST
+
+- **Progression**: `35c385a` --> `a5b61d9`
+- **Old Commit Hash**: `35c385a`
+- **New Commit Hash**: `a5b61d9`
+- **Timestamp (IST)**: `2026-12-29 12:12:36 IST`
+- **Commit Message**: `feat(auth): add login and registration pages with local accounts`
+
+### Progression Summary
+Added dedicated Login and Registration pages (`LoginScreen`, `RegisterScreen`, `AuthGate`) shown on app start, with a guest browsing option.
+Implemented local offline authentication in `AuthController` using salted SHA-256 password hashing (`crypto`) and `shared_preferences` account/session persistence.
+Added an Account & Login Details screen and sidebar avatar entry so users can view login details, update name/password, and sign out.
+Verified with `flutter analyze` (0 issues), `flutter test` (21/21 passed), and a release web build; updated README and tests.
+
+### Keylogger Report
+Newest log `setup/keylogger/Windows/logs/2026-12-29__11-13-38.log` (681 bytes) records VS Code sessions where `opencode` was launched and the prompts `add_login_details` and `add_registration_and_login_page` were typed (with inline backspace corrections).
+It also captures Windows lock/unlock transitions and a copy shortcut at the end of the session; no manual Dart source edits were typed.
+These recorded prompts align directly with this authentication and login/registration feature commit.
+
+---
+
 ## [7dbbb8d] - 2026-12-26 12:18:19 IST
 
 - **Progression**: `d7132fe` --> `d158ecc` --> `7dbbb8d`
