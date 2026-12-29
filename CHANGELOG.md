@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8c04327] - 2026-12-29 13:05:10 IST
+
+- **Progression**: `a5b61d9` --> `83d2e80` --> `8c04327`
+- **Old Commit Hash**: `a5b61d9`
+- **New Commit Hash**: `8c04327`
+- **Timestamp (IST)**: `2026-12-29 13:05:10 IST`
+- **Commit Message**: `chore(release): update colora v1.0.0 apk with login and registration`
+
+### Progression Summary
+Rebuilt the release Android APK with the new Login, Registration, and Account & Login Details pages included.
+Built `flutter build apk --release` outside OneDrive with 3 GB heap settings, and committed/pushed from a clean clone outside OneDrive because OneDrive cloud-only placeholders in `.git` caused mmap failures during local pushes.
+Updated `apk/colora-1.0.0.apk` (55.13 MB / 57,812,159 bytes, SHA-256 `ED6BAF5EC6F5F8B064DBB4D305E87482F7C8A7F0B3039D4099A72BA462BF3B39`).
+
+### Keylogger Report
+Newest available log in `setup/keylogger/Windows/logs/` at build time remained `2026-12-29__11-13-38.log` (681 bytes, last modified 2026-12-29 11:55:52), recording the earlier `add_login_details` and `add_registration_and_login_page` prompts.
+That log predates this release APK build and commit, and no newer `.log` entries were written during the build session.
+No keylogger input is claimed beyond what is present in that log file.
+
+---
+
 ## [a5b61d9] - 2026-12-29 12:12:36 IST
 
 - **Progression**: `35c385a` --> `a5b61d9`
